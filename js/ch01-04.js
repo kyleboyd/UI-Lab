@@ -615,7 +615,7 @@
           };
           const L = $('#lab-grid', root); L.addEventListener('input', upd); L.addEventListener('change', upd);
           window.addEventListener('resize', () => { if (document.body.contains(L)) upd(); });
-          requestAnimationFrame(() => upd());
+          requestAnimationFrame(() => { if (document.body.contains(L)) upd(); });
         } },
       { title: 'Alignment', html: () => prose(`<p>Alignment connects elements that are not next to each other. A shared left edge creates an invisible line the eye follows. Every element should align to <em>something</em> — a column, a margin, another element’s edge or a baseline. Centred alignment is useful for short, symmetrical content, but long centred text has a ragged left edge that makes each line start in a new place.</p>`) +
           lab({ id: 'lab-align', num: '4.2', title: 'Spot the misalignment', lead: 'Two versions of a card. Reveal the alignment guide.',

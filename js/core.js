@@ -69,7 +69,7 @@ window.UI = (function () {
   /* ---------- Content builders ---------- */
   function lab({ id, num: n, title, lead = '', controls = '', stage = '', why }) {
     return `<section class="lab" id="${id}" aria-labelledby="${id}-t">
-      <header class="lab-head"><span class="lab-tag">Lab ${n}</span><h3 id="${id}-t">${title}</h3>${lead ? `<p>${lead}</p>` : ''}</header>
+      <header class="lab-head"><span class="lab-tag">Lab ${n}</span><h3 id="${id}-t">${title}</h3><button type="button" class="lab-max" aria-pressed="false">${icon('maximize-2')}<span>Expand</span><span class="sr"> ${esc(title)}</span></button>${lead ? `<p>${lead}</p>` : ''}</header>
       <div class="lab-body${controls ? '' : ' no-controls'}">
         ${controls ? `<div class="lab-controls" role="group" aria-label="${esc(title)} controls">${controls}</div>` : ''}
         <div class="lab-stage">${stage}</div>
@@ -292,27 +292,13 @@ window.UI = (function () {
 
   /* ---------- Chapters & progress ---------- */
   function chapter(def) { chapters.push(def); chapters.sort((a, b) => a.n.localeCompare(b.n)); }
-  const progress = {
-    get() { return store.get('progress', { done: {}, seen: {} }); },
-    mark(n, key) { const p = progress.get(); p[key][n] = true; store.set('progress', p); renderRail(); },
-    unmark(n) { const p = progress.get(); delete p.done[n]; store.set('progress', p); renderRail(); },
-  };
   const partOf = (n) => PARTS.find((p) => n >= p.range[0] && n <= p.range[1]);
 
   function renderRail() {
-    const p = progress.get(); const cur = currentN();
-    const doneCount = Object.keys(p.done).length;
-    const pct = Math.round((doneCount / 16) * 100);
-    $('#rail-meter').style.width = pct + '%';
-    $('#rail-meter-wrap').setAttribute('aria-label', `${doneCount} of 16 chapters complete`);
-    $('#rail-count').textContent = `${doneCount} of 16 complete · ${pct}%`;
-    const row = (c) => {
-      const st = p.done[c.n] ? 'done' : p.seen[c.n] ? 'seen' : '';
-      const stTxt = p.done[c.n] ? 'completed' : p.seen[c.n] ? 'started' : 'not started';
-      return `<li><a class="rail-link" href="#/${c.n}"${c.n === cur ? ' aria-current="page"' : ''}><span class="rail-num">${c.n}</span><span>${c.short || c.title}</span><span class="state-dot ${st}" aria-hidden="true"></span><span class="sr">, ${stTxt}</span></a></li>`;
-    };
+    const cur = currentN();
+    const row = (c) => `<li><a class="rail-link" href="#/${c.n}"${c.n === cur ? ' aria-current="page"' : ''}><span class="rail-num">${c.n}</span><span>${c.short || c.title}</span></a></li>`;
     const html = PARTS.map((pt) => `<li class="rail-part" aria-hidden="true">${pt.no} · ${pt.title}</li>` + chapters.filter((c) => partOf(c.n) === pt).map(row).join('')).join('');
-    $('#rail-list').innerHTML = `<li><a class="rail-link" href="#/"${cur === null ? ' aria-current="page"' : ''}><span class="rail-num">00</span><span>Contents</span><span></span></a></li>` + html;
+    $('#rail-list').innerHTML = `<li><a class="rail-link" href="#/"${cur === null ? ' aria-current="page"' : ''}><span class="rail-num">00</span><span>Contents</span></a></li>` + html;
     $('#cd-list').innerHTML = $('#rail-list').innerHTML;
   }
 
@@ -320,8 +306,6 @@ window.UI = (function () {
 
   /* ---------- Views ---------- */
   function renderHome() {
-    const p = progress.get();
-    const next = chapters.find((c) => !p.done[c.n]) || chapters[0];
     return `<div class="page page-enter">
       <section class="cover">
         <div>
@@ -333,7 +317,7 @@ window.UI = (function () {
           <p>Sixteen chapters of experiments on typography, spacing, layout, colour, hierarchy, components, motion and accessibility. Every chapter asks you to <strong>adjust, observe, break and repair</strong> real interfaces, then justify your decisions.</p>
           <p class="mono" style="font-size:var(--t-xs);color:var(--ink-3)">Built on a 4px grid · Major Third type scale · WCAG 2.2 AA as a baseline</p>
           <div class="cover-actions">
-            <a class="btn" href="#/${next.n}">${Object.keys(p.done).length ? 'Continue with' : 'Begin'} chapter ${next.n} ${icon('arrow-right')}</a>
+            <a class="btn" href="#/01">Begin chapter 01 ${icon('arrow-right')}</a>
             <a class="btn ghost" href="#/16">Run a design health check</a>
           </div>
         </div>
@@ -341,23 +325,19 @@ window.UI = (function () {
       <div class="home-band">
         <div><strong>16</strong><span>chapters</span></div>
         <div><strong>${chapters.reduce((a, c) => a + (c.labs || 0), 0)}+</strong><span>interactive labs</span></div>
-        <div><strong>${Object.keys(p.done).length}</strong><span>chapters you have completed</span></div>
-        <div><strong>0</strong><span>universal rules — only justified decisions</span></div>
       </div>
       ${PARTS.map((pt) => `<section class="toc-part reveal" aria-labelledby="pt-${pt.no.replace(/\W/g, '')}">
         <div><span class="part-no">${pt.no}</span><h2 id="pt-${pt.no.replace(/\W/g, '')}">${pt.title}</h2><p>${pt.desc}</p></div>
         <ol class="toc-rows">${chapters.filter((c) => partOf(c.n) === pt).map((c) => `<li class="toc-row"><a href="#/${c.n}">
           <span class="big" aria-hidden="true">${c.n}</span>
-          <span><h3><span class="sr">Chapter ${c.n}: </span>${c.title}</h3><p class="desc">${c.summary}</p></span>
-          <span class="status ${p.done[c.n] ? 'done' : ''}">${p.done[c.n] ? icon('circle-check') + ' Complete' : p.seen[c.n] ? 'In progress' : c.minutes + ' min'}</span></a></li>`).join('')}</ol>
+          <span><h3><span class="sr">Chapter ${c.n}: </span>${c.title}</h3><p class="desc">${c.summary}</p></span></a></li>`).join('')}</ol>
       </section>`).join('')}
       <section class="toc-part reveal" aria-labelledby="how">
         <div><span class="part-no">Method</span><h2 id="how">How to use this lab</h2></div>
         <div class="prose" style="font-size:var(--t-base)">
-          <p>Each chapter follows the same rhythm: <strong>objectives → short explanation → lab → comparison → challenge → reflection → takeaways</strong>. Read a little, then play. The “Why it matters” panel under every lab updates as you experiment, explaining the consequence of what you just changed.</p>
+          <p>Each chapter follows the same rhythm: <strong>objectives → short explanation → lab → comparison → side project → reflection → takeaways</strong>. Read a little, then play. The “Why it matters” panel under every lab updates as you experiment, explaining the consequence of what you just changed.</p>
           <p>Conventions in this lab — 8px grids, 4.5:1 contrast, 44px targets — are presented as <em>tools with reasons</em>, not commandments. Look for the <strong>Exceptions</strong> callouts, and always be ready to justify a decision with evidence.</p>
-          <p>Your progress, type scale, spacing scale and palette are remembered in this browser only, and come together in <a href="#/13">Chapter 13 — Interactive Style Guide</a>. Nothing is sent anywhere.</p>
-          <p style="font-size:var(--t-sm);color:var(--ink-3)">Editorial structure inspired by Christopher Murphy’s <a href="https://bbuis.org/">Building Beautiful UIs</a>.</p>
+          <p>Your type scale, spacing scale and palette are remembered in this browser only, and come together in <a href="#/13">Chapter 13 — Interactive Style Guide</a>. Nothing is sent anywhere.</p>
         </div>
       </section>
     </div>`;
@@ -365,7 +345,7 @@ window.UI = (function () {
 
   function renderChapter(c) {
     const i = chapters.indexOf(c), prev = chapters[i - 1], next = chapters[i + 1];
-    const p = progress.get(), done = !!p.done[c.n], pt = partOf(c.n);
+    const pt = partOf(c.n);
     const secs = c.sections.map((s, k) => ({ ...s, num: `${+c.n}.${k + 1}`, id: `s${c.n}-${k + 1}` }));
     return `<article class="page page-enter" data-ch="${c.n}">
       <header class="ch-hero">
@@ -373,13 +353,13 @@ window.UI = (function () {
         <p class="eyebrow">Chapter ${c.n} · ${pt.no} ${pt.title}</p>
         <h1 id="page-title" tabindex="-1">${c.title}</h1>
         <div><p class="lede">${c.intro}</p>
-        <dl class="ch-meta"><div><dt>Time</dt><dd>~${c.minutes} min</dd></div><div><dt>Labs</dt><dd>${c.labs}</dd></div><div><dt>Status</dt><dd>${done ? 'Complete' : p.seen[c.n] ? 'In progress' : 'New'}</dd></div></dl></div>
+        <dl class="ch-meta"><div><dt>Labs</dt><dd>${c.labs}</dd></div></dl></div>
       </header>
       <div class="ch-layout">
         <nav class="ch-toc" aria-label="On this page"><p>On this page</p><ol>
           <li><a href="#obj-${c.n}" data-scroll><span class="n">—</span>Objectives</a></li>
           ${secs.map((s) => `<li><a href="#${s.id}" data-scroll><span class="n">${s.num}</span>${s.title}</a></li>`).join('')}
-          <li><a href="#chal-${c.n}" data-scroll><span class="n">—</span>Challenge</a></li>
+          <li><a href="#chal-${c.n}" data-scroll><span class="n">—</span>Side project</a></li>
           <li><a href="#end-${c.n}" data-scroll><span class="n">—</span>Reflect &amp; review</a></li></ol></nav>
         <div class="ch-body">
           <section class="objectives" id="obj-${c.n}" aria-labelledby="obj-h-${c.n}">
@@ -391,7 +371,7 @@ window.UI = (function () {
             ${typeof s.html === 'function' ? s.html() : s.html}
           </section>`).join('')}
           <section class="challenge" id="chal-${c.n}" aria-labelledby="chal-h-${c.n}">
-            <p class="eyebrow">Design challenge</p>
+            <p class="eyebrow">Side project</p>
             <h2 id="chal-h-${c.n}">${c.challenge.title}</h2>
             ${c.challenge.brief}
             <details><summary>${icon('chevron-right')} Show a possible solution &amp; reasoning</summary><div style="margin-top:var(--s-3)">${c.challenge.solution}</div></details>
@@ -400,10 +380,6 @@ window.UI = (function () {
             <section class="em-block" aria-labelledby="ref-${c.n}"><h2 id="ref-${c.n}">${icon('message-circle-question')} Reflect</h2><ol>${c.reflect.map((r) => `<li>${r}</li>`).join('')}</ol></section>
             <section class="em-block takeaways" aria-labelledby="take-${c.n}"><h2 id="take-${c.n}">${icon('bookmark')} Key takeaways</h2><ul>${c.takeaways.map((r) => `<li>${r}</li>`).join('')}</ul></section>
             <section class="em-block wide reading" aria-labelledby="read-${c.n}"><h2 id="read-${c.n}">${icon('book-open')} Further reading</h2><ul class="grid-2" style="gap:0 var(--s-5)">${c.reading.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${r.t}<span class="sr"> (opens in a new tab)</span></a><span>${r.a}</span></li>`).join('')}</ul></section>
-          </div>
-          <div class="complete-bar">
-            <p>${done ? 'You marked this chapter complete.' : 'Worked through the labs and the challenge?'}</p>
-            <button class="btn${done ? ' ghost' : ''}" id="mark-done" aria-pressed="${done}">${done ? icon('rotate-ccw') + ' Mark as not complete' : icon('check') + ' Mark chapter complete'}</button>
           </div>
           <nav class="pager" aria-label="Chapter">
             ${prev ? `<a class="prev" href="#/${prev.n}" rel="prev"><span class="dir">${icon('arrow-left')} Previous · ${prev.n}</span><span class="t">${prev.title}</span></a>` : `<a class="prev" href="#/"><span class="dir">${icon('arrow-left')} Back</span><span class="t">Contents</span></a>`}
@@ -422,16 +398,8 @@ window.UI = (function () {
     const c = n && chapters.find((x) => x.n === n);
     if (c) {
       main.innerHTML = renderChapter(c);
-      progress.mark(n, 'seen');
       document.title = `${c.n} ${c.title} — UI Lab`;
       try { c.sections.forEach((s) => s.init && s.init(main)); if (c.init) c.init(main); } catch (e) { console.error(e); }
-      const b = $('#mark-done');
-      b.addEventListener('click', () => {
-        const isDone = progress.get().done[n];
-        if (isDone) progress.unmark(n); else progress.mark(n, 'done');
-        toast(isDone ? 'Chapter marked as not complete' : `Chapter ${n} complete — nice work`);
-        const keep = window.scrollY; route(); window.scrollTo(0, keep); $('#mark-done').focus();
-      });
     } else {
       main.innerHTML = renderHome();
       document.title = 'UI Lab — The Science of Interface Design';
@@ -479,6 +447,25 @@ window.UI = (function () {
     $('#open-contents').addEventListener('click', () => dlg.showModal());
     $('#close-contents').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    // Expand a lab to fill the window. The lab stays in place in the DOM so its state and listeners are untouched.
+    const setMax = (labEl, on) => {
+      const b = labEl.querySelector('.lab-max');
+      labEl.classList.toggle('is-max', on); document.body.classList.toggle('lab-open', on);
+      b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'Close' : 'Expand';
+      const tmp = document.createElement('span'); tmp.innerHTML = icon(on ? 'minimize-2' : 'maximize-2');
+      b.firstElementChild.replaceWith(tmp.firstElementChild); icons();
+      window.dispatchEvent(new Event('resize'));
+      if (!on) labEl.scrollIntoView({ block: 'start' });
+      b.focus();
+    };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.lab-max'); if (!b) return;
+      const l = b.closest('.lab'); setMax(l, !l.classList.contains('is-max'));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return; const l = $('.lab.is-max'); if (l) { e.preventDefault(); setMax(l, false); }
+    });
+    window.addEventListener('hashchange', () => document.body.classList.remove('lab-open'));
     route();
   }
 
