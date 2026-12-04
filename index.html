@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Lab — The Science of Interface Design</title>
+<meta name="description" content="An interactive textbook and design laboratory for learning the principles of user interface design: typography, spacing, layout, colour, hierarchy, components, motion and accessibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lab.css?v=8">
+<script>
+  // Apply saved theme before first paint to avoid a flash.
+  try { var t = localStorage.getItem('uilab:theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Colour-vision simulation filters (Machado et al. 2009, severity 1.0) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="cvd-protanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="cvd-deuteranopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="cvd-tritanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+  <filter id="cvd-achromatopsia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+  <filter id="blur-squint"><feGaussianBlur stdDeviation="4"/></filter>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="UI Lab, home">
+    <span class="brand-mark" aria-hidden="true">UI<span>/</span>Lab</span>
+    <span class="brand-sub">The Science of Interface Design</span>
+  </a>
+  <div class="topbar-tools">
+    <button class="tb-btn" id="open-contents" aria-haspopup="dialog" aria-controls="contents-dialog">
+      <i data-lucide="list" aria-hidden="true"></i><span>Contents</span>
+    </button>
+    <button class="tb-btn" id="theme-toggle" aria-pressed="false">
+      <i data-lucide="moon" aria-hidden="true"></i><span class="sr">Dark theme</span>
+    </button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Chapters">
+    <div class="rail-progress">
+      <p class="rail-label">Your progress</p>
+      <div class="meter" role="img" id="rail-meter-wrap"><span id="rail-meter"></span></div>
+      <p class="rail-count mono" id="rail-count">0 of 16 complete</p>
+    </div>
+    <ol class="rail-list" id="rail-list"></ol>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<dialog id="contents-dialog" class="contents-dialog" aria-labelledby="contents-title">
+  <div class="cd-head">
+    <h2 id="contents-title">Contents</h2>
+    <button class="tb-btn" id="close-contents"><i data-lucide="x" aria-hidden="true"></i><span class="sr">Close contents</span></button>
+  </div>
+  <ol class="cd-list" id="cd-list"></ol>
+</dialog>
+
+<div id="announcer" class="sr" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="js/core.js?v=8"></script>
+<script src="js/ch01-04.js?v=8"></script>
+<script src="js/ch05-08.js?v=8"></script>
+<script src="js/ch09-12.js?v=8"></script>
+<script src="js/ch13-16.js?v=8"></script>
+<script>UI.start();</script>
+</body>
+</html>
