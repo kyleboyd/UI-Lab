@@ -10,14 +10,17 @@
 :root {
   /* Colour — light. Mercedes-AMG Petronas inspired: black, silver, Petronas teal.
      Teal text uses the darker #00716c (5.2:1 on paper); bright teal #00a19c is for fills with black text (6.6:1). */
-  --paper: #eef1f2;
-  --paper-2: #e3e7e9;
-  --paper-3: #d5dbde;
+  --paper: #f4f6f6;    /* cool off-white: just off the white of the lab stages */
+  --paper-2: #e9edee;
+  --paper-3: #dce1e3;
   --surface: #ffffff;
   --ink: #0b0d0e;
   --ink-2: #3d4447;     /* 8.7:1 on paper */
-  --ink-3: #5a6266;     /* 5.5:1 on paper — smallest text colour allowed */
-  --rule: #c9d0d3;
+  --ink-3: #5a6266;     /* 5.7:1 on paper — smallest text colour allowed */
+  --rule: #cfd5d8;
+  --lab-ctl: #e4f2f0;  /* pale Petronas tint behind lab controls */
+  --num: #00d2be;      /* big decorative numerals (aria-hidden), light mode */
+  --num-2: #00d2be;
   --rule-strong: #0b0d0e;
   --accent: #00716c;    /* teal text & fills with white text */
   --accent-ink: #ffffff;
@@ -76,7 +79,8 @@
     --cobalt: #3fe0cf; --cobalt-soft: #0c2e2b;
     --ok: #a6e05a; --ok-soft: #1e2a10; --warn: #f0c060; --warn-soft: #33290f;
     --bad: #ff8a80; --bad-soft: #3a1a18; --focus: #00d2be;
-    --stage: #15191b; --stage-dot: #262c2f;
+    --stage: #15191b; --stage-dot: #262c2f; --lab-ctl: #121618;
+    --num: #eef2f2; --num-2: #00d2be;
     color-scheme: dark;
   }
 }
@@ -88,7 +92,8 @@
   --cobalt: #3fe0cf; --cobalt-soft: #0c2e2b;
   --ok: #a6e05a; --ok-soft: #1e2a10; --warn: #f0c060; --warn-soft: #33290f;
   --bad: #ff8a80; --bad-soft: #3a1a18; --focus: #00d2be;
-  --stage: #15191b; --stage-dot: #262c2f;
+  --stage: #15191b; --stage-dot: #262c2f; --lab-ctl: #121618;
+  --num: #eef2f2; --num-2: #00d2be;
   color-scheme: dark;
 }
 
@@ -214,7 +219,7 @@ main { min-width: 0; outline: none; }
 .home-band div { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-right: 1px solid var(--rule); }
 .home-band div + div { padding-left: var(--s-5); }
 .home-band div:last-child { border-right: 0; }
-.home-band strong { display: block; font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-3xl); line-height: 1; }
+.home-band strong { display: block; color: var(--accent); font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-3xl); line-height: 1; }
 .home-band span { font-size: var(--t-sm); color: var(--ink-2); }
 @media (max-width: 720px) { .home-band { grid-template-columns: 1fr 1fr; } .home-band div:nth-child(2) { border-right: 0; } .home-band div:nth-child(3) { padding-left: 0; border-top: 1px solid var(--rule); } .home-band div:nth-child(4){ border-top: 1px solid var(--rule);} }
 
@@ -229,8 +234,8 @@ main { min-width: 0; outline: none; }
   transition: padding var(--dur-2) var(--ease-out), background var(--dur-2);
 }
 .toc-row a:hover { padding-left: var(--s-3); background: var(--paper-2); }
-.toc-row .big { font-family: var(--f-display); font-weight: 800; font-stretch: 80%; font-style: italic; font-size: 3.2rem; line-height: 0.9; color: var(--ink); letter-spacing: -0.03em; }
-.toc-row a:hover .big { color: var(--accent); }
+.toc-row .big { font-family: var(--f-display); font-weight: 800; font-stretch: 80%; font-style: italic; font-size: 3.2rem; line-height: 0.9; color: var(--num); letter-spacing: -0.03em; }
+.toc-row a:hover .big { color: var(--ink); }
 .toc-row h3 { font-size: var(--t-lg); font-weight: 600; }
 .toc-row .desc { font-size: var(--t-sm); color: var(--ink-2); margin: var(--s-1) 0 0; }
 .toc-row .status { font-size: var(--t-xs); font-family: var(--f-mono); color: var(--ink-3); white-space: nowrap; display: flex; align-items: center; gap: var(--s-2); }
@@ -263,10 +268,10 @@ main { min-width: 0; outline: none; }
 .ch-hero { position: relative; padding: var(--s-8) 0 var(--s-7); border-bottom: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 0 var(--s-7); align-items: end; }
 .ch-num {
   font-family: var(--f-display); font-weight: 900; font-stretch: 75%; font-style: italic; font-size: var(--t-mega); line-height: 0.74; letter-spacing: -0.04em;
-  color: var(--ink); margin-left: -0.04em; grid-row: span 3; align-self: end;
+  color: var(--num); margin-left: -0.04em; grid-row: span 3; align-self: end;
   font-variant-numeric: lining-nums;
 }
-.ch-num span { color: var(--accent); }
+.ch-num span { color: var(--num-2); }
 .ch-hero h1 { font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-4xl); line-height: 0.98; letter-spacing: -0.025em; outline: none; max-width: 14ch; }
 .ch-hero .lede { margin: var(--s-4) 0 0; }
 .ch-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-5) 0 0; font-size: var(--t-xs); font-family: var(--f-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
@@ -556,3 +561,13 @@ body.lab-open .page, body.lab-open .reveal, body.lab-open .sec { transform: none
 @media (max-width: 900px) { .lab.is-max .lab-body { grid-template-columns: minmax(0, 1fr); } }
 /* Code and keys inside the always-black Side project block */
 .challenge code, .challenge kbd { background: #1a1f21; color: #eef2f2; border-color: #3a4245; }
+
+/* ==========================================================================
+   v12 — framed labs: black header bar, tinted controls, white stage
+   ========================================================================== */
+.lab-head {
+  --ink: #eef2f2; --ink-2: #c0c6c9; --ink-3: #8e999d; --paper: #0b0d0e; --focus: #00d2be;
+  background: #0b0d0e; color: var(--ink); border-bottom-color: #0b0d0e;
+}
+.lab-controls { background: var(--lab-ctl); }
+.lab-controls .readout { background: var(--surface); }
