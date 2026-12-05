@@ -315,7 +315,6 @@ window.UI = (function () {
         <p class="cover-sub">The science of interface design — why good interfaces work, and how to prove it.</p>
         <div class="cover-aside">
           <p>Sixteen chapters of experiments on typography, spacing, layout, colour, hierarchy, components, motion and accessibility. Every chapter asks you to <strong>adjust, observe, break and repair</strong> real interfaces, then justify your decisions.</p>
-          <p class="mono" style="font-size:var(--t-xs);color:var(--ink-3)">Built on a 4px grid · Major Third type scale · WCAG 2.2 AA as a baseline</p>
           <div class="cover-actions">
             <a class="btn" href="#/01">Begin chapter 01 ${icon('arrow-right')}</a>
             <a class="btn ghost" href="#/16">Run a design health check</a>
@@ -390,6 +389,27 @@ window.UI = (function () {
     </article>`;
   }
 
+  /* Size the big chapter number so its digits run from the cap height of the title
+     to the baseline of the "Labs" line. 0.689 = Archivo's digit height per em. */
+  const CAP = 0.689;
+  function fitChNum() {
+    const n = $('.ch-num'), h = $('.ch-hero h1'), m = $('.ch-meta');
+    if (!n || !h || !m) return;
+    n.style.fontSize = ''; h.style.fontSize = '';
+    if (getComputedStyle(n).gridRowStart === 'auto' || innerWidth <= 900) return; // stacked layout on small screens
+    const hero = n.parentElement;
+    for (let k = 0; k < 6; k++) {
+      for (let i = 0; i < 3; i++) { // the number's width changes the text column, so settle in a few passes
+        const H = m.getBoundingClientRect().bottom - h.getBoundingClientRect().top;
+        n.style.fontSize = Math.max(64, H / CAP) + 'px';
+      }
+      // A long title wraps onto more lines and makes the number too wide: step the title down a little.
+      if (n.getBoundingClientRect().width <= hero.clientWidth * 0.42) break;
+      h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * 0.9 + 'px';
+    }
+  }
+  window.addEventListener('resize', fitChNum);
+
   let observers = [];
   function route() {
     observers.forEach((o) => o.disconnect()); observers = [];
@@ -398,6 +418,7 @@ window.UI = (function () {
     const c = n && chapters.find((x) => x.n === n);
     if (c) {
       main.innerHTML = renderChapter(c);
+      fitChNum(); document.fonts && document.fonts.ready.then(fitChNum);
       document.title = `${c.n} ${c.title} — UI Lab`;
       try { c.sections.forEach((s) => s.init && s.init(main)); if (c.init) c.init(main); } catch (e) { console.error(e); }
     } else {

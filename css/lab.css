@@ -10,9 +10,9 @@
 :root {
   /* Colour — light. Mercedes-AMG Petronas inspired: black, silver, Petronas teal.
      Teal text uses the darker #00716c (5.2:1 on paper); bright teal #00a19c is for fills with black text (6.6:1). */
-  --paper: #f4f6f6;    /* cool off-white: just off the white of the lab stages */
-  --paper-2: #e9edee;
-  --paper-3: #dce1e3;
+  --paper: #fafbfb;    /* near-white: labs are framed, so the page only needs a hint of tone */
+  --paper-2: #eef1f2;
+  --paper-3: #e0e5e7;
   --surface: #ffffff;
   --ink: #0b0d0e;
   --ink-2: #3d4447;     /* 8.7:1 on paper */
@@ -22,7 +22,7 @@
   --num: #00d2be;      /* big decorative numerals (aria-hidden), light mode */
   --num-2: #00d2be;
   --aqua: #00d2be;     /* bright Petronas aqua: fills with black text, logotype, hovers */
-  --toc-num: #8e999d;  /* silver contents numerals (decorative) */
+  --toc-num: #0b0d0e;  /* contents numerals match the titles */
   --rule-strong: #0b0d0e;
   --accent: #00716c;    /* teal text & fills with white text */
   --accent-ink: #ffffff;
@@ -213,7 +213,7 @@ main { min-width: 0; outline: none; }
 .cover h1 { font-family: var(--f-display); font-weight: 900; font-stretch: 80%; font-size: 36.5cqi; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; margin-left: -0.04em; white-space: nowrap; outline: none; }
 .cover h1 em { font-style: italic; }
 .cover h1 em { color: var(--aqua); }
-.cover-sub { font-family: var(--f-serif); font-style: italic; font-size: var(--t-2xl); line-height: 1.2; margin: 0; color: var(--ink-2); max-width: 22ch; }
+.cover-sub { font-family: var(--f-serif); font-style: italic; font-size: var(--t-2xl); line-height: 1.2; margin: 0; color: var(--ink-2); max-width: 30ch; }
 .cover-aside p { color: var(--ink-2); }
 .cover-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
 @media (max-width: 900px) { .cover { grid-template-columns: 1fr; padding-top: var(--s-8); gap: var(--s-5); } }
@@ -268,21 +268,25 @@ main { min-width: 0; outline: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 /* ---------- Chapter ---------- */
-.ch-hero { position: relative; padding: var(--s-8) 0 var(--s-7); border-bottom: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 0 var(--s-7); align-items: end; }
+.ch-hero { position: relative; padding: var(--s-8) 0 var(--s-7); border-bottom: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, auto) minmax(55%, 1fr); gap: 0 var(--s-6); align-items: end; }
+.ch-hero > :not(.ch-num) { grid-column: 2; }
 .ch-num {
   font-family: var(--f-display); font-weight: 900; font-stretch: 75%; font-style: italic; font-size: var(--t-mega); line-height: 0.74; letter-spacing: -0.04em;
-  color: var(--num); margin-left: -0.04em; grid-row: span 3; align-self: end;
+  color: var(--num); margin-left: -0.04em; grid-column: 1; grid-row: 2 / span 2; align-self: start;
+  /* Trim the line box to cap height → baseline so the digits can be sized to the title block exactly (see fitChNum in core.js) */
+  text-box: trim-both cap alphabetic;
   font-variant-numeric: lining-nums;
 }
 .ch-num span { color: var(--num-2); }
-.ch-hero h1 { font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-4xl); line-height: 0.98; letter-spacing: -0.025em; outline: none; max-width: 14ch; }
+.ch-hero h1 { font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-4xl); line-height: 0.98; letter-spacing: -0.025em; outline: none; max-width: 14ch; text-box: trim-start cap alphabetic; }
 .ch-hero .lede { margin: var(--s-4) 0 0; }
-.ch-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-5) 0 0; font-size: var(--t-xs); font-family: var(--f-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.ch-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-5) 0 0; text-box: trim-end cap alphabetic; font-size: var(--t-xs); font-family: var(--f-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
 .ch-meta div { display: flex; gap: var(--s-2); align-items: center; }
 .ch-meta dt { color: var(--ink-3); } .ch-meta dd { margin: 0; color: var(--ink); }
 @media (max-width: 900px) {
-  .ch-hero { grid-template-columns: 1fr; padding-top: var(--s-6); }
-  .ch-num { grid-row: auto; margin-bottom: var(--s-4); }
+  .ch-hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--s-6); }
+  .ch-num { grid-row: auto; margin-bottom: var(--s-5); }
+  .ch-hero > :not(.ch-num) { grid-column: 1; }
 }
 
 .ch-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-7); padding-top: var(--s-7); }
