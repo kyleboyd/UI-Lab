@@ -574,3 +574,23 @@ body.lab-open .page, body.lab-open .reveal, body.lab-open .sec { transform: none
 }
 .lab-controls { background: var(--lab-ctl); }
 .lab-controls .readout { background: var(--surface); }
+
+
+/* ==========================================================================
+   v13 — site footer: always black like the top bar, sits in the main column
+   ========================================================================== */
+.main-col { min-width: 0; display: flex; flex-direction: column; min-height: calc(100vh - var(--top-h)); }
+.main-col > main { flex: 1 0 auto; }
+.site-foot {
+  --ink: #eef2f2; --ink-2: #c0c6c9; --ink-3: #8e999d; --focus: #00d2be;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6);
+  padding: var(--s-6) var(--s-7); background: #000; color: var(--ink-2); font-size: var(--t-sm);
+}
+.foot-credit { margin: 0; max-width: 60ch; }
+.foot-credit strong { color: var(--ink); font-weight: 600; }
+.foot-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.foot-links a { display: inline-block; padding: 4px 0; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: #00d2be; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.foot-links a:hover { color: #00d2be; }
+.foot-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 640px) { .site-foot { padding: var(--s-5); } }
+@media print { .site-foot { background: none; color: #000; padding: 12px 0; } .foot-credit strong, .foot-links a { color: #000; } }

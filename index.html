@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/lab.css?v=26">
+<link rel="stylesheet" href="css/lab.css?v=27">
 <script>
   // Apply saved theme before first paint to avoid a flash.
   try { var t = localStorage.getItem('uilab:theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
@@ -50,7 +50,16 @@
   <nav class="rail" aria-label="Chapters">
     <ol class="rail-list" id="rail-list"></ol>
   </nav>
-  <main id="main" tabindex="-1"></main>
+  <div class="main-col">
+    <main id="main" tabindex="-1"></main>
+    <footer class="site-foot">
+      <p class="foot-credit">Designed by <strong>Dr. Kyle Boyd</strong>, Lecturer of Interaction Design at the Belfast School of Art.</p>
+      <ul class="foot-links">
+        <li><a href="https://bsoadigital.design/" target="_blank" rel="noopener">Digital Design, Belfast School of Art<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://pure.ulster.ac.uk/en/persons/kyle-boyd" target="_blank" rel="noopener">Research profile<span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </footer>
+  </div>
 </div>
 
 <dialog id="contents-dialog" class="contents-dialog" aria-labelledby="contents-title">
@@ -65,11 +74,11 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="js/core.js?v=26"></script>
-<script src="js/ch01-04.js?v=26"></script>
-<script src="js/ch05-08.js?v=26"></script>
-<script src="js/ch09-12.js?v=26"></script>
-<script src="js/ch13-16.js?v=26"></script>
+<script src="js/core.js?v=27"></script>
+<script src="js/ch01-04.js?v=27"></script>
+<script src="js/ch05-08.js?v=27"></script>
+<script src="js/ch09-12.js?v=27"></script>
+<script src="js/ch13-16.js?v=27"></script>
 <script>UI.start();</script>
 </body>
 </html>
