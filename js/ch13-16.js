@@ -145,14 +145,51 @@
   .fx-score { font-family: var(--f-display); font-size: var(--t-3xl); line-height: 1; }
   .fx-list li .tg { margin-top: 6px; }
 
-  /* Health check */
-  .hc-areas { display: grid; gap: 16px; }
-  .hc-area { border: 1px solid var(--rule); background: var(--surface); }
-  .hc-area > h3 { padding: 12px 16px; border-bottom: 1px solid var(--rule); font-size: var(--t-base); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .hc-q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--rule); align-items: center; font-size: var(--t-sm); }
-  .hc-q:last-child { border-bottom: 0; }
-  .hc-q .seg-opts span { min-height: 32px; padding: 0 10px; }
-  @media (max-width: 640px) { .hc-q { grid-template-columns: 1fr; } }
+  /* Health check — one area at a time; title, statements and answers share one 20px inset */
+  .hc-top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; margin-bottom: 20px; }
+  .hc-name { flex: 1 1 260px; max-width: 420px; margin: 0; }
+  .hc-prog { flex: 1 1 220px; display: grid; gap: 8px; padding-bottom: 6px; }
+  .hc-prog .stage-label { margin: 0; }
+  .hc-prog-tr { height: 6px; background: var(--paper-3); position: relative; }
+  .hc-prog-tr i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-fill); transition: width 300ms var(--ease-out); }
+  .hc-steps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hc-step { width: 100%; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink-2); font: 500 var(--t-xs)/1.2 var(--f-sans); text-align: left; cursor: pointer; }
+  .hc-step b { font-family: var(--f-mono); font-weight: 500; color: var(--ink-3); }
+  .hc-step:hover { border-color: var(--ink-3); color: var(--ink); }
+  .hc-step[aria-current="step"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); font-weight: 700; }
+  .hc-tick { margin-left: auto; width: 10px; height: 10px; flex: none; border: 1.5px solid var(--ink-3); border-radius: 50%; }
+  .hc-step.is-part .hc-tick { background: linear-gradient(90deg, var(--accent-fill) 50%, transparent 50%); border-color: var(--accent-fill); }
+  .hc-step.is-done .hc-tick { background: var(--accent-fill); border-color: var(--accent-fill); }
+  .hc-area { display: none; border: 1px solid var(--rule); background: var(--surface); }
+  .hc-area.is-on { display: block; }
+  .hc-area > header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--rule); }
+  .hc-area h3 { margin: 0; font: 800 var(--t-xl)/1.1 var(--f-display); letter-spacing: -.01em; outline: none; }
+  .hc-area h3 span { display: block; margin-bottom: 4px; font: 500 var(--t-xs)/1.2 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+  .hc-area > header a { display: inline-block; padding: 4px 0; font-size: var(--t-xs); font-weight: 500; white-space: nowrap; }
+  fieldset.hc-q { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 8px 24px; align-items: center; margin: 0; padding: 14px 20px; border: 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+  fieldset.hc-q:last-child { border-bottom: 0; }
+  .hc-qt { font-size: var(--t-base); font-weight: 500; line-height: 1.35; }
+  .hc-qt small { display: block; margin-top: 2px; font-size: var(--t-xs); font-weight: 400; color: var(--ink-3); }
+  .hc-q .seg-opts label { flex: 1 1 0; }
+  .hc-q .seg-opts span { min-height: 44px; font-size: var(--t-sm); }
+  .hc-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .hc-nav .btn[disabled] { visibility: hidden; }
+  .hc-report { margin-top: 32px; padding: 24px; border: 1px solid var(--rule-strong); background: var(--surface); scroll-margin-top: 80px; }
+  .hc-report-head { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 20px; }
+  .hc-report-head p { flex: 1; min-width: 220px; margin: 0; color: var(--ink-2); }
+  .hc-overall:focus { outline: none; }
+  .hc-overall.is-empty { color: var(--paper-3); }
+  .hc-steps { scroll-margin-top: 80px; }
+  @media (max-width: 640px) {
+    fieldset.hc-q { grid-template-columns: 1fr; padding: 14px 16px; }
+    .hc-area > header { padding: 16px 16px 12px; }
+    .hc-steps { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+    .hc-step { position: relative; justify-content: center; padding: 0; min-height: 44px; }
+    .hc-step b { color: inherit; }
+    .hc-sn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hc-tick { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-width: 1px; margin: 0; }
+  }
+  @media print { .hc-area { display: block; break-inside: avoid; margin-bottom: 12px; } .hc-steps, .hc-nav, .hc-top .hc-prog { display: none; } }
   .hc-bars { display: grid; gap: 8px; }
   .hc-bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 48px; gap: 12px; align-items: center; font-size: var(--t-sm); }
   .hc-bar .tr { height: 10px; background: var(--paper-3); position: relative; }
@@ -365,16 +402,17 @@
   });
 
   /* ===================================================================== 16 */
+  // [area, chapter, [[statement, how to check], ...]] — three per area, plain language
   const HC = [
-    ['Typography', '02', ['I use a defined type scale with no more than 6–7 sizes', 'Body text is at least 16px with line height around 1.5', 'Line length for reading text is roughly 45–75 characters', 'Sizes are set in rem so they respect user settings']],
-    ['Spacing', '03', ['All spacing values come from a scale (4px or 8px base)', 'Internal spacing is smaller than external spacing', 'Similar components use identical padding']],
-    ['Layout', '04', ['Content aligns to a defined grid with consistent margins', 'The layout reflows to 320px wide without horizontal scrolling', 'Every element aligns with something else']],
-    ['Colour & contrast', '06', ['Body text meets 4.5:1 and large text 3:1', 'UI boundaries and focus indicators meet 3:1', 'Colour is never the only way information is conveyed', 'I have checked dark mode or high-contrast settings']],
-    ['Icons & sizing', '05', ['Interactive targets are at least 24×24px (44px for primary touch)', 'Icons come from one consistent family', 'Icon-only buttons have accessible names']],
-    ['Hierarchy', '08', ['Each screen has one clear primary action', 'The squint test shows the intended focal point', 'Hierarchy works in greyscale']],
-    ['Components & forms', '09', ['Every interactive component has hover, focus, active and disabled states', 'Every field has a visible label', 'Error messages explain how to fix the problem']],
-    ['Motion', '11', ['Transitions are mostly 100–300ms with easing', 'prefers-reduced-motion is respected', 'Anything moving for more than 5 seconds can be paused']],
-    ['Accessibility', '12', ['Everything works with a keyboard alone, in a logical order', 'Focus is always visible', 'I have tested with a screen reader', 'Images have appropriate alt text']],
+    ['Typography', '02', [['I use a small set of text sizes (six or fewer)', 'List every size in your file'], ['Body text is 16px or larger with comfortable line spacing', 'Line height around 1.5'], ['Lines of reading text are not too long', 'Roughly 45–75 characters']]],
+    ['Spacing', '03', [['My spacing values come from a scale (4, 8, 16, 24…)', 'Check padding and gaps'], ['Related items sit closer together than unrelated ones', 'Inner space smaller than outer space'], ['Similar components use the same padding', 'Compare every card and button']]],
+    ['Layout', '04', [['Content sits on a grid with consistent margins', 'Turn on a layout grid'], ['It works on a 320px-wide phone without sideways scrolling', 'Resize your frame or browser'], ['Every element lines up with something else', 'Look for near-misses']]],
+    ['Colour & contrast', '06', [['Text meets 4.5:1 contrast against its background', 'Use a contrast checker'], ['Borders, icons and focus rings meet 3:1', 'Check the faintest ones'], ['Colour is never the only signal', 'Errors also use text or an icon']]],
+    ['Icons & sizing', '05', [['Tap targets are at least 24px (44px for main actions)', 'Measure your smallest button'], ['All icons come from one family', 'Same stroke, corners and size'], ['Icon-only buttons have a text name for screen readers', 'For example an aria-label']]],
+    ['Hierarchy', '08', [['Each screen has one clear main action', 'Can you point to it in a second?'], ['When I squint, the most important thing stands out', 'Blur a screenshot'], ['The hierarchy still works in greyscale', 'Desaturate a screenshot']]],
+    ['Components & forms', '09', [['Interactive parts have hover, focus, pressed and disabled states', 'Check your component sheet'], ['Every form field has a visible label', 'Not just placeholder text'], ['Error messages say how to fix the problem', 'Not just “Invalid”']]],
+    ['Motion', '11', [['Animations are quick (mostly 100–300ms) and eased', 'Time them in your prototype'], ['Motion is reduced when the user asks for less', 'prefers-reduced-motion'], ['Anything moving for over 5 seconds can be paused', 'Carousels, video, loops']]],
+    ['Accessibility', '12', [['Everything works with a keyboard alone', 'Put the mouse away and press Tab'], ['I have tried it with a screen reader', 'VoiceOver: Cmd + F5 on a Mac'], ['Images have useful alt text (or empty alt if decorative)', 'Read the page with images off']]],
   ];
   chapter({
     n: '16', title: 'Design Health Check', short: 'Health check', minutes: 25, labs: 2,
@@ -405,32 +443,57 @@
           icons();
           why(root, 'lab-hc-auto', `<p>${pass === out.length ? 'Every measurable check passes. That is necessary, not sufficient: a system can pass every number and still be confusing. The self-assessment below covers the rest.' : `${out.length - pass} check${out.length - pass > 1 ? 's need' : ' needs'} attention. Follow the chapter links, adjust your tokens in the playground, and this audit will update when you return.`} These checks are automated and objective — they do <strong>not</strong> establish WCAG conformance of any product built with these tokens.</p>`);
         } },
-      { title: 'Self-assessment of your project', html: () => prose(`<p>Answer honestly about a current project. Your answers stay in this browser. The point is not a high score; it is to find the one or two areas where focused effort will improve your work the most.</p>`) +
-          lab({ id: 'lab-hc', num: '16.2', title: 'Project health check', lead: 'Rate each statement for your project.',
-            stage: `<div class="ctl" style="max-width:420px;margin-bottom:16px"><label for="hc-proj">Project name</label><input type="text" id="hc-proj" value="${esc(store.get('hc-proj', ''))}" placeholder="e.g. Year 2 wayfinding app"></div><div class="hc-areas" id="hc-areas">${HC.map(([area, ch, qs], a) => `<section class="hc-area" aria-labelledby="hc-a${a}"><h3 id="hc-a${a}">${area} <a href="#/${ch}" style="font-size:var(--t-xs);font-weight:500">Chapter ${ch}</a></h3>${qs.map((q, i) => `<fieldset class="hc-q seg" style="border:0;border-bottom:1px solid var(--rule)"><legend class="sr">${area}: ${q}</legend><span aria-hidden="true">${q}</span><div class="seg-opts">${[[0, 'Not yet'], [1, 'Partly'], [2, 'Yes']].map(([v, l]) => `<label><input type="radio" name="hc-${a}-${i}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')}</section>`).join('')}</div>
-              <div style="margin-top:24px;padding:24px;border:1px solid var(--rule-strong);background:var(--surface)" id="hc-report"><div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px"><div><span class="stage-label">Overall health</span><div class="hc-overall" id="hc-score">—</div></div><p id="hc-sum" style="flex:1;min-width:220px;margin:0;color:var(--ink-2)"></p></div><div class="hc-bars" id="hc-bars"></div><div id="hc-recs" style="margin-top:20px"></div><div class="btn-row" style="margin-top:16px"><button class="btn small" id="hc-md">${icon('download')} Download report (.md)</button><button class="btn small ghost" id="hc-copy">${icon('copy')} Copy report</button><button class="btn small ghost" onclick="window.print()">${icon('printer')} Print</button><button class="btn small ghost" id="hc-clear">${icon('rotate-ccw')} Clear answers</button></div></div>`, why: '' }),
+      { title: 'Self-assessment of your project', html: () => prose(`<p>About five minutes: ${HC.length} areas, three statements each, one area at a time. Pick the answer that is true <em>today</em>; “Not yet” is a useful answer, because it shows you where to focus. Your answers save in this browser as you go.</p>`) +
+          lab({ id: 'lab-hc', num: '16.2', title: 'Project health check', lead: 'Answer three quick statements per area. Your report builds below as you go.',
+            stage: `<div class="hc-top"><div class="ctl hc-name"><label for="hc-proj">Project name</label><input type="text" id="hc-proj" value="${esc(store.get('hc-proj', ''))}" placeholder="e.g. Year 2 wayfinding app"></div><div class="hc-prog"><span class="stage-label" id="hc-count">0 of ${HC.length * 3} answered</span><span class="hc-prog-tr" aria-hidden="true"><i id="hc-prog-i"></i></span></div></div>
+              <ol class="hc-steps" id="hc-steps" aria-label="Areas">${HC.map(([area], a) => `<li><button type="button" class="hc-step" data-a="${a}"><b>${String(a + 1).padStart(2, '0')}</b> <span class="hc-sn">${area}</span><span class="hc-tick" aria-hidden="true"></span><span class="sr hc-st"></span></button></li>`).join('')}</ol>
+              <div class="hc-areas" id="hc-areas">${HC.map(([area, ch, qs], a) => `<section class="hc-area" data-a="${a}" aria-labelledby="hc-a${a}"><header><h3 id="hc-a${a}" tabindex="-1"><span>Area ${a + 1} of ${HC.length}</span>${area}</h3><a href="#/${ch}">Chapter ${ch}</a></header>${qs.map(([q, hint], i) => `<fieldset class="hc-q"><legend class="sr">${q}</legend><div class="hc-qt" aria-hidden="true">${q}<small>${hint}</small></div><div class="seg-opts">${[[0, 'Not yet'], [1, 'Partly'], [2, 'Yes']].map(([v, l]) => `<label><input type="radio" name="hc-${a}-${i}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`).join('')}</section>`).join('')}</div>
+              <div class="hc-nav"><button type="button" class="btn small ghost" id="hc-back">${icon('arrow-left')} Back</button><button type="button" class="btn small" id="hc-next">Next area ${icon('arrow-right')}</button></div>
+              <div class="hc-report" id="hc-report"><div class="hc-report-head"><div><span class="stage-label">Overall health</span><div class="hc-overall" id="hc-score" tabindex="-1">—</div></div><p id="hc-sum"></p></div><div class="hc-bars" id="hc-bars"></div><div id="hc-recs" style="margin-top:20px"></div><div class="btn-row" style="margin-top:16px"><button class="btn small" id="hc-md">${icon('download')} Download report (.md)</button><button class="btn small ghost" id="hc-copy">${icon('copy')} Copy report</button><button class="btn small ghost" onclick="window.print()">${icon('printer')} Print</button><button class="btn small ghost" id="hc-clear">${icon('rotate-ccw')} Start again</button></div></div>`, why: '' }),
         init(root) {
-          let ans = store.get('hc', {});
+          // 'hc2': the statements were rewritten (three per area), so answers from the old set are not reused.
+          let ans = store.get('hc2', {});
+          const total = HC.length * 3;
           Object.entries(ans).forEach(([k, v]) => { const r = $(`input[name="${k}"][value="${v}"]`, root); if (r) r.checked = true; });
+          const done = (a) => HC[a][2].filter((_, i) => ans[`hc-${a}-${i}`] !== undefined).length;
+          let cur = Math.max(0, HC.findIndex((_, a) => done(a) < 3));
+          const show = (a, focus) => {
+            cur = a;
+            $$('.hc-area', root).forEach((s) => s.classList.toggle('is-on', +s.dataset.a === a));
+            $$('.hc-step', root).forEach((b) => { if (+b.dataset.a === a) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+            $('#hc-back', root).disabled = a === 0;
+            $('#hc-next', root).innerHTML = a === HC.length - 1 ? `See my report ${icon('arrow-down')}` : `Next area ${icon('arrow-right')}`;
+            icons();
+            if (focus) { const h = $(`#hc-a${a}`, root); h.focus({ preventScroll: true }); const top = $('#hc-steps', root).getBoundingClientRect().top; if (top < 70 || top > innerHeight * 0.6) $('#hc-steps', root).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+          };
           const report = () => {
-            const rows = HC.map(([area, ch, qs], a) => { const vals = qs.map((_, i) => ans[`hc-${a}-${i}`]).filter((v) => v !== undefined); return { area, ch, n: qs.length, answered: vals.length, pct: vals.length ? Math.round((vals.reduce((x, y) => x + +y, 0) / (qs.length * 2)) * 100) : null }; });
-            const answered = rows.reduce((x, r) => x + r.answered, 0), total = rows.reduce((x, r) => x + r.n, 0);
+            const rows = HC.map(([area, ch, qs], a) => { const vals = qs.map((_, i) => ans[`hc-${a}-${i}`]).filter((v) => v !== undefined); return { area, ch, n: qs.length, answered: vals.length, pct: vals.length ? Math.round((vals.reduce((x, y) => x + +y, 0) / (vals.length * 2)) * 100) : null }; });
+            const answered = rows.reduce((x, r) => x + r.answered, 0);
             const scored = rows.filter((r) => r.pct !== null);
             const overall = scored.length ? Math.round(scored.reduce((x, r) => x + r.pct, 0) / scored.length) : null;
+            $('#hc-count', root).textContent = `${answered} of ${total} answered`;
+            $('#hc-prog-i', root).style.width = (answered / total) * 100 + '%';
+            $$('.hc-step', root).forEach((b) => { const n = done(+b.dataset.a); b.classList.toggle('is-done', n === 3); b.classList.toggle('is-part', n > 0 && n < 3); $('.hc-st', b).textContent = n === 3 ? ', complete' : n ? `, ${n} of 3 answered` : ''; });
+            $('#hc-next', root).classList.toggle('ghost', done(cur) < 3);
             $('#hc-score', root).textContent = overall === null ? '—' : overall + '%';
-            $('#hc-sum', root).textContent = answered === 0 ? 'Answer the statements above to build your report.' : `${answered} of ${total} statements answered.${answered < total ? ' Unanswered areas are excluded from the overall score.' : ''}`;
+            $('#hc-score', root).classList.toggle('is-empty', overall === null);
+            $('#hc-sum', root).textContent = answered === 0 ? 'Your report builds here as you answer.' : answered < total ? `${answered} of ${total} statements answered. Areas you have not started are left out of the score.` : 'All areas answered. Download or copy the report for your tutorial.';
             $('#hc-bars', root).innerHTML = rows.map((r) => `<div class="hc-bar ${r.pct === null ? '' : r.pct < 40 ? 'low' : r.pct < 75 ? 'mid' : 'high'}"><span>${r.area}</span><span class="tr" role="img" aria-label="${r.area}: ${r.pct === null ? 'not assessed' : r.pct + '%'}"><i style="width:${r.pct || 0}%"></i></span><span class="v">${r.pct === null ? '—' : r.pct + '%'}</span></div>`).join('');
             const weak = scored.slice().sort((a, b) => a.pct - b.pct).slice(0, 3).filter((r) => r.pct < 75);
             $('#hc-recs', root).innerHTML = weak.length ? `<h3 class="sub" style="margin-top:0">Focus next</h3><ol style="padding-left:1.2em;margin:0">${weak.map((r) => `<li style="margin-bottom:6px"><b>${r.area}</b> (${r.pct}%) — revisit <a href="#/${r.ch}">Chapter ${r.ch}</a>; pick one “Not yet” statement and make it true this week.</li>`).join('')}</ol>` : scored.length ? '<p>No area is below 75%. Test with real users — including disabled people — to find what a self-assessment cannot.</p>' : '';
             const auto = store.get('hc-auto', null);
-            report.md = `# Design Health Check — ${$('#hc-proj', root).value || 'Untitled project'}\n\nGenerated in UI Lab on ${new Date().toLocaleDateString('en-GB')}.\n\n**Overall (self-assessed): ${overall === null ? 'n/a' : overall + '%'}**${auto ? `  \n**Design system audit: ${auto.pass}/${auto.total} automated checks pass**` : ''}\n\n| Area | Score |\n|---|---|\n${rows.map((r) => `| ${r.area} | ${r.pct === null ? '—' : r.pct + '%'} |`).join('\n')}\n\n## Statements\n${HC.map(([area, , qs], a) => `\n### ${area}\n${qs.map((q, i) => `- [${ans[`hc-${a}-${i}`] === '2' ? 'x' : ' '}] ${q} — ${['Not yet', 'Partly', 'Yes'][ans[`hc-${a}-${i}`]] || 'Not answered'}`).join('\n')}`).join('\n')}\n\n## Focus next\n${weak.map((r) => `- ${r.area} (${r.pct}%)`).join('\n') || '- —'}\n\n> Automated checks and self-assessment do not establish WCAG conformance. Manual testing with assistive technologies and with disabled people is required.\n`;
+            report.md = `# Design Health Check — ${$('#hc-proj', root).value || 'Untitled project'}\n\nGenerated in UI Lab on ${new Date().toLocaleDateString('en-GB')}.\n\n**Overall (self-assessed): ${overall === null ? 'n/a' : overall + '%'}**${auto ? `  \n**Design system audit: ${auto.pass}/${auto.total} automated checks pass**` : ''}\n\n| Area | Score |\n|---|---|\n${rows.map((r) => `| ${r.area} | ${r.pct === null ? '—' : r.pct + '%'} |`).join('\n')}\n\n## Statements\n${HC.map(([area, , qs], a) => `\n### ${area}\n${qs.map(([q], i) => `- [${ans[`hc-${a}-${i}`] === '2' ? 'x' : ' '}] ${q} — ${['Not yet', 'Partly', 'Yes'][ans[`hc-${a}-${i}`]] || 'Not answered'}`).join('\n')}`).join('\n')}\n\n## Focus next\n${weak.map((r) => `- ${r.area} (${r.pct}%)`).join('\n') || '- —'}\n\n> Automated checks and self-assessment do not establish WCAG conformance. Manual testing with assistive technologies and with disabled people is required.\n`;
             why(root, 'lab-hc', `<p>${overall === null ? 'Your report builds as you answer.' : overall >= 80 ? 'A healthy project. The next level is evidence: can you show a contrast measurement, a keyboard test or a usability session for each “Yes”?' : overall >= 50 ? 'Solid foundations with clear gaps. Improving your two weakest areas will raise the perceived quality of everything else.' : 'Plenty of opportunity. Work through the chapters linked under “Focus next”, one at a time, applying each lab directly to your project.'}</p>`);
           };
-          $('#hc-areas', root).addEventListener('change', (e) => { if (e.target.name) { ans[e.target.name] = e.target.value; store.set('hc', ans); report(); } });
+          $('#hc-areas', root).addEventListener('change', (e) => { if (e.target.name) { ans[e.target.name] = e.target.value; store.set('hc2', ans); report(); } });
+          $('#hc-steps', root).addEventListener('click', (e) => { const b = e.target.closest('.hc-step'); if (b) show(+b.dataset.a, true); });
+          $('#hc-back', root).onclick = () => { if (cur > 0) show(cur - 1, true); };
+          $('#hc-next', root).onclick = () => { if (cur < HC.length - 1) show(cur + 1, true); else { const r = $('#hc-report', root); r.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#hc-score', root).focus({ preventScroll: true }); } };
           $('#hc-proj', root).addEventListener('input', (e) => { store.set('hc-proj', e.target.value); report(); });
           $('#hc-md', root).onclick = () => UI.download('design-health-check.md', report.md, 'text/markdown');
           $('#hc-copy', root).onclick = () => UI.copy(report.md);
-          $('#hc-clear', root).onclick = () => { ans = {}; store.set('hc', {}); $$('#hc-areas input', root).forEach((r) => (r.checked = false)); report(); };
+          $('#hc-clear', root).onclick = () => { ans = {}; store.set('hc2', {}); $$('#hc-areas input', root).forEach((r) => (r.checked = false)); report(); show(0, true); };
+          show(cur, false);
           report();
         } },
     ],
