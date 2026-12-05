@@ -268,25 +268,21 @@ main { min-width: 0; outline: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 /* ---------- Chapter ---------- */
-.ch-hero { position: relative; padding: var(--s-8) 0 var(--s-7); border-bottom: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, auto) minmax(55%, 1fr); gap: 0 var(--s-6); align-items: end; }
-.ch-hero > :not(.ch-num) { grid-column: 2; }
+.ch-hero { position: relative; padding: var(--s-8) 0 var(--s-7); border-bottom: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 0 var(--s-7); align-items: end; }
 .ch-num {
   font-family: var(--f-display); font-weight: 900; font-stretch: 75%; font-style: italic; font-size: var(--t-mega); line-height: 0.74; letter-spacing: -0.04em;
-  color: var(--num); margin-left: -0.04em; grid-column: 1; grid-row: 2 / span 2; align-self: start;
-  /* Trim the line box to cap height → baseline so the digits can be sized to the title block exactly (see fitChNum in core.js) */
-  text-box: trim-both cap alphabetic;
+  color: var(--num); margin-left: -0.04em; grid-row: span 3; align-self: end;
   font-variant-numeric: lining-nums;
 }
 .ch-num span { color: var(--num-2); }
-.ch-hero h1 { font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-4xl); line-height: 0.98; letter-spacing: -0.025em; outline: none; max-width: 14ch; text-box: trim-start cap alphabetic; }
+.ch-hero h1 { font-family: var(--f-display); font-weight: 800; font-stretch: 87.5%; font-size: var(--t-4xl); line-height: 0.98; letter-spacing: -0.025em; outline: none; max-width: 14ch; }
 .ch-hero .lede { margin: var(--s-4) 0 0; }
-.ch-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-5) 0 0; text-box: trim-end cap alphabetic; font-size: var(--t-xs); font-family: var(--f-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.ch-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-5) 0 0; font-size: var(--t-xs); font-family: var(--f-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
 .ch-meta div { display: flex; gap: var(--s-2); align-items: center; }
 .ch-meta dt { color: var(--ink-3); } .ch-meta dd { margin: 0; color: var(--ink); }
 @media (max-width: 900px) {
-  .ch-hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--s-6); }
-  .ch-num { grid-row: auto; margin-bottom: var(--s-5); }
-  .ch-hero > :not(.ch-num) { grid-column: 1; }
+  .ch-hero { grid-template-columns: 1fr; padding-top: var(--s-6); }
+  .ch-num { grid-row: auto; margin-bottom: var(--s-4); }
 }
 
 .ch-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-7); padding-top: var(--s-7); }
