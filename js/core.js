@@ -308,11 +308,11 @@ window.UI = (function () {
   function renderHome() {
     return `<div class="page page-enter">
       <section class="cover">
-        <div>
+        <div class="cover-title">
           <p class="eyebrow">An interactive textbook &amp; laboratory</p>
           <h1 id="page-title" tabindex="-1">UI <em>Lab</em></h1>
-          <p class="cover-sub">The science of interface design — why good interfaces work, and how to prove it.</p>
         </div>
+        <p class="cover-sub">The science of interface design — why good interfaces work, and how to prove it.</p>
         <div class="cover-aside">
           <p>Sixteen chapters of experiments on typography, spacing, layout, colour, hierarchy, components, motion and accessibility. Every chapter asks you to <strong>adjust, observe, break and repair</strong> real interfaces, then justify your decisions.</p>
           <p class="mono" style="font-size:var(--t-xs);color:var(--ink-3)">Built on a 4px grid · Major Third type scale · WCAG 2.2 AA as a baseline</p>

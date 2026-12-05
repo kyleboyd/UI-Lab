@@ -506,7 +506,7 @@
             stage.style.setProperty('--u', u + 'px');
             stage.classList.toggle('wonky', $('#cs-wonky', root).checked);
             const ins = $('#cs-ins', root).checked;
-            requestAnimationFrame(() => inspect(stage.parentElement, ins));
+            requestAnimationFrame(() => { if (document.body.contains(stage)) inspect(stage.parentElement, ins); });
             const c = COMPONENTS[comp];
             let m = `<p>${c.why}</p>`;
             if ($('#cs-wonky', root).checked) m += '<p><strong>Ad-hoc values on:</strong> each measurement was chosen “by eye” — 9, 13, 21, 5… Look at the inspector labels. Nothing relates to anything, so edges do not line up and similar parts look subtly different. Users can’t name it, but they feel it as “unpolished”.</p>';
@@ -533,7 +533,7 @@
           const upd = () => {
             const on = $('#op-fix', root).checked;
             $$('#op-stage .opt-btn, #op-stage .opt-pill', root).forEach((e) => e.classList.toggle('fix', on));
-            requestAnimationFrame(() => inspect($('#op-stage', root), $('#op-ins', root).checked));
+            requestAnimationFrame(() => { const t = $('#op-ins', root); if (t) inspect($('#op-stage', root), t.checked); });
             why(root, 'lab-optical', on ? '<p><strong>Corrected.</strong> The button’s icon side is reduced to 16px and the text side increased to 22px, because the icon’s drawing has empty space around it. The pill shifts 1px down: uppercase letters sit on the baseline with nothing below, so equal padding makes them look high.</p>' : '<p><strong>Mathematically equal:</strong> 20px either side of the button and equal top/bottom on the pill. Look closely — the icon side looks heavier and the pill text looks like it is floating slightly high.</p>');
           };
           $('#lab-optical', root).addEventListener('change', upd); upd();
@@ -550,7 +550,7 @@
             box.querySelector('.dn-lead').style.marginBottom = s(1.25); box.querySelector('.items').style.gap = s(0.75);
             $$('.itm', box).forEach((i) => (i.style.padding = s(0.75))); $$('.itm p', box).forEach((p) => (p.style.fontSize = '13px'));
             box.querySelector('.dn-lead').style.lineHeight = 1.2 + v / 250;
-            requestAnimationFrame(() => inspect($('#lab-dens .lab-stage', root), $('#dn-ins', root).checked));
+            requestAnimationFrame(() => { const t = $('#dn-ins', root); if (t) inspect($('#lab-dens .lab-stage', root), t.checked); });
             why(root, 'lab-dens', `<p>${v < 20 ? 'Cramped: items touch, borders double up and the eye cannot find group boundaries. It feels busy and low-quality, even though the content is identical.' : v < 45 ? 'Compact: efficient for expert tools where seeing more at once matters — data tables, IDEs, dashboards. Keep targets ≥ 24px.' : v < 75 ? 'Comfortable: clear groups, easy scanning, still efficient. A safe default for most product interfaces.' : 'Airy: calm and premium, ideal for marketing and editorial — but related items drift apart and more scrolling is needed. Check that groups still read as groups.'}</p>`);
           };
           $('#lab-dens', root).addEventListener('input', upd); $('#lab-dens', root).addEventListener('change', upd); upd();
