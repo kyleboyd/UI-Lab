@@ -291,7 +291,9 @@ window.UI = (function () {
   }
 
   /* ---------- Chapters & progress ---------- */
-  function chapter(def) { chapters.push(def); chapters.sort((a, b) => a.n.localeCompare(b.n)); }
+  // A chapter with hidden: true is kept in the source but not registered (no contents entry, route or pager link).
+  function chapter(def) { if (def.hidden) return; chapters.push(def); chapters.sort((a, b) => a.n.localeCompare(b.n)); }
+  const NUMWORDS = { 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen' };
   const partOf = (n) => PARTS.find((p) => n >= p.range[0] && n <= p.range[1]);
 
   function renderRail() {
@@ -314,15 +316,15 @@ window.UI = (function () {
         </div>
         <p class="cover-sub">The science of interface design — why good interfaces work, and how to prove it.</p>
         <div class="cover-aside">
-          <p>Sixteen chapters of experiments on typography, spacing, layout, colour, hierarchy, components, motion and accessibility. Every chapter asks you to <strong>adjust, observe, break and repair</strong> real interfaces, then justify your decisions.</p>
+          <p>${NUMWORDS[chapters.length] || chapters.length} chapters of experiments on typography, spacing, layout, colour, hierarchy, components, motion and accessibility. Every chapter asks you to <strong>adjust, observe, break and repair</strong> real interfaces, then justify your decisions.</p>
           <div class="cover-actions">
             <a class="btn" href="#/01">Begin chapter 01 ${icon('arrow-right')}</a>
-            <a class="btn ghost" href="#/16">Run a design health check</a>
+            ${chapters.some((c) => c.n === '16') ? '<a class="btn ghost" href="#/16">Run a design health check</a>' : ''}
           </div>
         </div>
       </section>
       <div class="home-band">
-        <div><strong>16</strong><span>chapters</span></div>
+        <div><strong>${chapters.length}</strong><span>chapters</span></div>
         <div><strong>${chapters.reduce((a, c) => a + (c.labs || 0), 0)}+</strong><span>interactive labs</span></div>
       </div>
       ${PARTS.map((pt) => `<section class="toc-part reveal" aria-labelledby="pt-${pt.no.replace(/\W/g, '')}">

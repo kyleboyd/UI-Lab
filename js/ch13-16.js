@@ -276,7 +276,7 @@
               <div class="dsp-alert" role="status">${icon('circle-check')} Your booking for Crit Room 2 is confirmed.</div>
               <div class="dsp-split"><div class="dsp-cards">${[['Print studio', 'Risograph and screen printing · 8 people'], ['Crit room 2', 'Pin-up walls, projector · 20 people'], ['Making lab', 'Laser cutter, 3D printers · 6 people']].map(([t, d], i) => `<article class="dsp-card"><div class="im"></div><div class="bd"><span class="dsp-tag">${['Popular', 'Available', 'Induction needed'][i]}</span><h3>${t}</h3><p>${d}</p><button type="button" class="dsp-btn sec" style="justify-self:start">View times</button></div></article>`).join('')}</div>
               <aside class="dsp-panel"><h2>Upcoming</h2><table class="dsp-tbl"><thead><tr><th>Space</th><th>When</th></tr></thead><tbody><tr><td>Crit room 2</td><td>Mon 10:00</td></tr><tr><td>Print studio</td><td>Wed 14:00</td></tr></tbody></table><p style="margin:0;font-size:var(--ds-sn1);color:var(--ds-muted)">Need help? <a href="#" onclick="return false" class="lnk">Contact the technicians</a>.</p></aside></div></div></div>
-              <div class="btn-row" style="margin-top:12px"><button class="btn small" id="ds-css-dl">${icon('download')} tokens.css</button><button class="btn small ghost" id="ds-json-dl">${icon('download')} tokens.json</button><a class="btn small ghost" href="#/16">${icon('stethoscope')} Run a health check</a></div>`, why: '' }),
+              <div class="btn-row" style="margin-top:12px"><button class="btn small" id="ds-css-dl">${icon('download')} tokens.css</button><button class="btn small ghost" id="ds-json-dl">${icon('download')} tokens.json</button>${UI.chapters.some((c) => c.n === '16') ? `<a class="btn small ghost" href="#/16">${icon('stethoscope')} Run a health check</a>` : ''}</div>`, why: '' }),
         init(root) {
           const read = () => ({ name: store.get('sg-name', 'My design system'), brand: $('#ds-brand', root).value, harmony: $('#ds-harm', root).value, head: $('#ds-head', root).value, body: $('#ds-body', root).value, base: num('ds-base'), ratio: parseFloat($('#ds-ratio', root).value), unit: +radio(root, 'ds-unit'), density: +radio(root, 'ds-dens'), radius: num('ds-rad'), border: num('ds-bw'), shadow: +radio(root, 'ds-sh'), control: num('ds-ctl'), theme: radio(root, 'ds-theme') });
           const apply = () => {
@@ -415,6 +415,8 @@
     ['Accessibility', '12', [['Everything works with a keyboard alone', 'Put the mouse away and press Tab'], ['I have tried it with a screen reader', 'VoiceOver: Cmd + F5 on a Mac'], ['Images have useful alt text (or empty alt if decorative)', 'Read the page with images off']]],
   ];
   chapter({
+    // Hidden for now: delete the next line to bring chapter 16 back.
+    hidden: true,
     n: '16', title: 'Design Health Check', short: 'Health check', minutes: 25, labs: 2,
     summary: 'Audit your own design system automatically and your own project by reflection, then export a report.',
     intro: 'The final chapter turns the lab on your own work. An automated audit checks the design system you built in Chapter 14; a structured self-assessment covers what automation cannot. The result is a report you can bring to a tutorial or a crit.',
