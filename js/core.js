@@ -334,7 +334,7 @@ window.UI = (function () {
       <section class="toc-part reveal" aria-labelledby="how">
         <div><span class="part-no">Method</span><h2 id="how">How to use this lab</h2></div>
         <div class="prose" style="font-size:var(--t-base)">
-          <p>Each chapter follows the same rhythm: <strong>objectives → short explanation → lab → comparison → side project → reflection → takeaways</strong>. Read a little, then play. The “Why it matters” panel under every lab updates as you experiment, explaining the consequence of what you just changed.</p>
+          <p>Each chapter follows the same rhythm: <strong>objectives → short explanation → lab → comparison → side project → takeaways → further reading</strong>. Read a little, then play. The “Why it matters” panel under every lab updates as you experiment, explaining the consequence of what you just changed.</p>
           <p>Conventions in this lab — 8px grids, 4.5:1 contrast, 44px targets — are presented as <em>tools with reasons</em>, not commandments. Look for the <strong>Exceptions</strong> callouts, and always be ready to justify a decision with evidence.</p>
           <p>Your type scale, spacing scale and palette are remembered in this browser only, and come together in <a href="#/13">Chapter 13 — Interactive Style Guide</a>. Nothing is sent anywhere.</p>
         </div>
@@ -359,7 +359,7 @@ window.UI = (function () {
           <li><a href="#obj-${c.n}" data-scroll><span class="n">—</span>Objectives</a></li>
           ${secs.map((s) => `<li><a href="#${s.id}" data-scroll><span class="n">${s.num}</span>${s.title}</a></li>`).join('')}
           <li><a href="#chal-${c.n}" data-scroll><span class="n">—</span>Side project</a></li>
-          <li><a href="#end-${c.n}" data-scroll><span class="n">—</span>Reflect &amp; review</a></li></ol></nav>
+          <li><a href="#end-${c.n}" data-scroll><span class="n">—</span>Takeaways &amp; reading</a></li></ol></nav>
         <div class="ch-body">
           <section class="objectives" id="obj-${c.n}" aria-labelledby="obj-h-${c.n}">
             <div><h2 id="obj-h-${c.n}">Learning objectives</h2><p style="font-size:var(--t-sm);color:var(--ink-2);margin:0">By the end of this chapter you should be able to:</p></div>
@@ -376,9 +376,8 @@ window.UI = (function () {
             <details><summary>${icon('chevron-right')} Show a possible solution &amp; reasoning</summary><div style="margin-top:var(--s-3)">${c.challenge.solution}</div></details>
           </section>
           <div class="endmatter" id="end-${c.n}">
-            <section class="em-block" aria-labelledby="ref-${c.n}"><h2 id="ref-${c.n}">${icon('message-circle-question')} Reflect</h2><ol>${c.reflect.map((r) => `<li>${r}</li>`).join('')}</ol></section>
             <section class="em-block takeaways" aria-labelledby="take-${c.n}"><h2 id="take-${c.n}">${icon('bookmark')} Key takeaways</h2><ul>${c.takeaways.map((r) => `<li>${r}</li>`).join('')}</ul></section>
-            <section class="em-block wide reading" aria-labelledby="read-${c.n}"><h2 id="read-${c.n}">${icon('book-open')} Further reading</h2><ul class="grid-2" style="gap:0 var(--s-5)">${c.reading.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${r.t}<span class="sr"> (opens in a new tab)</span></a><span>${r.a}</span></li>`).join('')}</ul></section>
+            <section class="em-block reading" aria-labelledby="read-${c.n}"><h2 id="read-${c.n}">${icon('book-open')} Further reading</h2><ul>${c.reading.map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${r.t}<span class="sr"> (opens in a new tab)</span></a><span>${r.a}</span></li>`).join('')}</ul></section>
           </div>
           <nav class="pager" aria-label="Chapter">
             ${prev ? `<a class="prev" href="#/${prev.n}" rel="prev"><span class="dir">${icon('arrow-left')} Previous · ${prev.n}</span><span class="t">${prev.title}</span></a>` : `<a class="prev" href="#/"><span class="dir">${icon('arrow-left')} Back</span><span class="t">Contents</span></a>`}
