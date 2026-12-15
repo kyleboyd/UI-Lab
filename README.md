@@ -1,4 +1,4 @@
-# UI Lab — The Science of Interface Design
+# UI Lab — The Craft of Interface Design
 
 An interactive digital textbook and design laboratory for learning the principles of user interface design. It has fifteen chapters, each with learning objectives, explanations, interactive labs, good vs poor comparisons, challenges, reflective questions, key takeaways and further reading.
 

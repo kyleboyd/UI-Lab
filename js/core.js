@@ -314,7 +314,7 @@ window.UI = (function () {
           <p class="eyebrow">An interactive textbook &amp; laboratory</p>
           <h1 id="page-title" tabindex="-1">UI <em>Lab</em></h1>
         </div>
-        <p class="cover-sub">The science of interface design — why good interfaces work, and how to prove it.</p>
+        <p class="cover-sub">The craft of interface design — how good interfaces work, and how to design your own.</p>
         <div class="cover-aside">
           <p>${NUMWORDS[chapters.length] || chapters.length} chapters of experiments on typography, spacing, layout, colour, hierarchy, components, motion and accessibility. Every chapter asks you to <strong>adjust, observe, break and repair</strong> real interfaces, then justify your decisions.</p>
           <div class="cover-actions">
@@ -402,7 +402,7 @@ window.UI = (function () {
       try { c.sections.forEach((s) => s.init && s.init(main)); if (c.init) c.init(main); } catch (e) { console.error(e); }
     } else {
       main.innerHTML = renderHome();
-      document.title = 'UI Lab — The Science of Interface Design';
+      document.title = 'UI Lab — The Craft of Interface Design';
     }
     renderRail(); icons();
     // In-page anchors: scroll without changing the route hash.
